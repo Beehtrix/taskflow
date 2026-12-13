@@ -35,3 +35,13 @@ def test_sort_unknown_key_raises(sample_tasks):
         assert "unknown sort key" in str(exc)
     else:
         raise AssertionError("expected ValueError")
+
+
+def test_filter_open_drops_done_tasks(sample_tasks):
+    sample_tasks[1].done = True
+    assert [t.id for t in filters.filter_open(sample_tasks)] == [1, 3]
+
+
+def test_filter_open_keeps_done_tasks_when_asked(sample_tasks):
+    sample_tasks[1].done = True
+    assert [t.id for t in filters.filter_open(sample_tasks, include_completed=True)] == [1, 2, 3]
